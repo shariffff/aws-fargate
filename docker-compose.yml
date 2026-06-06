@@ -1,0 +1,11 @@
+services:
+  php:
+    image: serversideup/php:8.5-frankenphp
+    ports:
+      - "80:8080"
+    volumes:
+      - .:/var/www/html/
+    command: ["php", "artisan", "octane:start", "--server=frankenphp", "--host=0.0.0.0", "--port=8080"]
+    healthcheck:
+      test: ["CMD", "healthcheck-octane"]
+      start_period: 10s
